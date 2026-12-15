@@ -804,6 +804,21 @@ select {
   margin-bottom: 0;
 }
 
+.feedback .retest-button {
+  margin: 10px 0 4px;
+}
+
+.feedback .test-question-review {
+  margin-top: 12px;
+  padding-top: 12px;
+  border-top: 1px dashed var(--line);
+}
+
+.feedback .test-question-review > strong {
+  display: block;
+  margin-bottom: 6px;
+}
+
 .feedback.correct {
   border-color: rgba(19, 115, 51, 0.55);
   background: #ecf8ef;
@@ -1256,7 +1271,7 @@ select {
         </label>
         <button class="gate-button" id="gateBtn" type="button">Masuk</button>
         <p class="gate-error" id="gateError" hidden>Kata sandi salah. / パスワードが違います。</p>
-        <p class="gate-version" id="gateVersion">versi 2026-09-08b · 373 soal</p>
+        <p class="gate-version" id="gateVersion">versi 2026-12-15 · 373 soal</p>
       </div>
     </div>
     <div class="app-shell" id="appShell" hidden>
@@ -1616,7 +1631,7 @@ const questionBank = [
     choices: ["行く", "行って", "行った"],
     answer: 2,
     explanation:
-      "経験を言うときは「Vた形＋ことがあります」を使います。タワーには「登る」は使いません。 / Untuk pengalaman gunakan bentuk lampau biasa + ことがあります.",
+      "経験を言うときは「Vた形＋ことがあります」を使います。 / Untuk pengalaman gunakan bentuk lampau biasa + ことがあります.",
     canDo: "social",
     translation: [
       "Pernah pergi ke Tokyo Skytree?",
@@ -1732,7 +1747,7 @@ const questionBank = [
       ["患者", "頭が痛くて、鼻水が出ます。"],
       ["医者", "風邪ですね。今晩は、遅くまで [blank]。寝る前に、この薬を飲んでください。"],
     ],
-    choices: ["起きてください", "起きないでください", "起きてはいけません"],
+    choices: ["起きてください", "起きないでください", "起きてもいいです"],
     answer: 1,
     explanation:
       "夜ふかしをしないように助言しています。丁寧な言い方は「起きないでください」です。 / Dokter memberi nasihat agar tidak begadang. Bentuk sopan yang tepat adalah 起きないでください.",
@@ -1879,8 +1894,8 @@ const questionBank = [
     section: "Grammar",
     category: "推量",
     scenario: "Sebelum pergi ke perpustakaan, seseorang melihat langit yang mulai gelap.",
-    pattern: "普通形 + みたいです",
-    meaning: "kelihatannya / sepertinya",
+    pattern: "Vます形 + そうです",
+    meaning: "kelihatannya akan ... (menebak dari yang terlihat)",
     dialogue: [
       ["A", "昼、図書館へ行きたいんですが、空が暗くなってきましたね。雨が [blank]。"],
       ["B", "そうですか。じゃ、かさをもっていったほうがいいですよ。"],
@@ -1888,7 +1903,7 @@ const questionBank = [
     choices: ["降りそうです", "降っています", "降りました"],
     answer: 0,
     explanation:
-      "今の様子を見て「これから降る」と judge するときは「Vそうです」を使います。 / Saat menebak dari tanda yang terlihat, gunakan 降りそうです.",
+      "今の様子を見て「これから降る」と判断するときは「Vそうです」を使います。 / Saat menebak dari tanda yang terlihat, gunakan 降りそうです.",
     canDo: "study",
     translation: [
       "Siang ini saya mau ke perpustakaan, tapi langit jadi gelap ya. Sepertinya akan hujan.",
@@ -1982,7 +1997,7 @@ const questionBank = [
     dialogue: [
       ["A", "もしもし、ニナさん、どこにいるの?"],
       ["B", "ええと。"],
-      ["A", "もう30分待っていましたよ。"],
+      ["A", "もう30分待っていますよ。"],
       ["B", "地図を見ながら行きましたが、道を間違えて [blank]。すみません。"],
       ["A", "そうですか。たいへんですね。じゃ、気をつけてね。"],
     ],
@@ -2156,7 +2171,7 @@ const questionBank = [
     meaning: "menawarkan bantuan",
     dialogue: [
       ["A", "この機械の使い方が難しいんですが。"],
-      ["B", "手伝い [blank]。"],
+      ["B", "[blank]。"],
     ],
     choices: ["手伝いましょうか", "手伝いたいですか", "手伝いませんか"],
     answer: 0,
@@ -2636,7 +2651,7 @@ const questionBank = [
     section: "Grammar",
     category: "変化",
     scenario: "Pegawai baru dari Indonesia bertanya tentang musim gugur, dan rekan kerja Jepang menjelaskan perubahan cuacanya.",
-    pattern: "ナ形容詞/名詞 + に + なります",
+    pattern: "イ形容詞い → く + なります",
     meaning: "menjadi suatu keadaan",
     dialogue: [
       ["A", "日本の秋はどうですか。"],
@@ -2876,7 +2891,7 @@ const questionBank = [
     choices: ["大丈夫ですか", "お大事に", "気をつけてください"],
     answer: 0,
     explanation:
-      "相手の様子を心配して聞くときは「大丈夫ですか」を使います。「お大事に」は別れるときの言葉です。 / 大丈夫ですか untuk menanyakan keadaan; お大事に dipakai saat berpisah.",
+      "相手の様子を心配して聞くときは「大丈夫ですか」を使います。「お大事に」は具合の悪い人と別れるときに言う言葉です。 / 大丈夫ですか untuk menanyakan keadaan; お大事に dipakai saat berpisah.",
     canDo: "workplace",
     translation: [
       "Wajah Anda pucat. Anda tidak apa-apa?",
@@ -2993,7 +3008,7 @@ const questionBank = [
     section: "Grammar",
     category: "時間",
     scenario: "Seorang ibu mengingatkan anaknya sebelum tidur.",
-    pattern: "Nの + 前に",
+    pattern: "V辞書形 + 前に",
     meaning: "sebelum sesuatu",
     dialogue: [
       ["母", "寝る [blank]、歯をみがいてください。"],
@@ -3520,8 +3535,8 @@ const questionBank = [
     section: "Expression",
     category: "買い物",
     scenario: "Pelanggan mencoba baju, tetapi ukurannya kebesaran.",
-    pattern: "Mサイズはありますか",
-    meaning: "apakah ada ukuran M?",
+    pattern: "小さいサイズはありますか",
+    meaning: "apakah ada ukuran yang lebih kecil?",
     dialogue: [
       ["客", "すみません。これ、少し大きいです。[blank]。"],
       ["店員", "はい、こちらにあります。"],
@@ -3862,7 +3877,7 @@ const questionBank = [
     pattern: "語彙用法: 診察",
     meaning: "pemeriksaan dokter",
     dialogue: [
-      ["問題", "病院で医者に体を見てもらいます。これは [blank] です。"],
+      ["問題", "病院で医者に体をみてもらいます。これは [blank] です。"],
     ],
     choices: ["診察", "会計", "受付"],
     answer: 0,
@@ -6113,8 +6128,8 @@ const questionBank = [
     category: "予約",
     canDo: "reservation",
     scenario: "Pelanggan menelepon untuk mengubah jumlah orang pada reservasinya.",
-    pattern: "予約をキャンセルしたいです",
-    meaning: "ingin membatalkan reservasi",
+    pattern: "予約を変更したいんですが",
+    meaning: "ingin mengubah reservasi",
     dialogue: [
       ["客", "すみません。予約の人数を4人から3人に [blank]。"],
       ["店員", "かしこまりました。"],
@@ -6176,8 +6191,8 @@ const questionBank = [
     category: "買い物",
     canDo: "shopping",
     scenario: "Pelanggan mencoba sepatu, tetapi ukurannya kekecilan.",
-    pattern: "試着してもいいですか",
-    meaning: "bolehkah mencoba pakaian atau sepatu",
+    pattern: "一つ大きいのはありますか",
+    meaning: "apakah ada yang satu ukuran lebih besar?",
     dialogue: [
       ["客", "この靴、少し小さいです。[blank]。"],
       ["店員", "はい、お持ちします。"],
@@ -7013,7 +7028,7 @@ const questionBank = [
     level: "A1",
     scenario: "Seorang pegawai baru menerima perintah dari seniornya dan mengulang isinya untuk memastikan.",
     pattern: "わかりました",
-    meaning: "situasi di tempat kerja",
+    meaning: "menjawab bahwa sudah mengerti perintah",
     dialogue: [
       ["先輩", "この箱を 2階の 倉庫に 運んで ください。"],
       ["新人", "2階の 倉庫ですね。[blank]。"],
@@ -7035,7 +7050,7 @@ const questionBank = [
     level: "A1",
     scenario: "Suara mesin terlalu keras sehingga pegawai baru tidak menangkap perintah seniornya.",
     pattern: "もう一度 お願いします",
-    meaning: "situasi di tempat kerja",
+    meaning: "meminta orang mengulang karena tidak terdengar",
     dialogue: [
       ["先輩", "この 書類を 3階に 持って 行って ください。"],
       ["新人", "すみません、聞こえませんでした。[blank]。"],
@@ -7057,7 +7072,7 @@ const questionBank = [
     level: "A2",
     scenario: "Pegawai baru sudah selesai membersihkan ruangan dan melapor kepada seniornya.",
     pattern: "終わりました",
-    meaning: "situasi di tempat kerja",
+    meaning: "melaporkan bahwa pekerjaan sudah selesai",
     dialogue: [
       ["新人", "先輩、そうじが [blank]。次は 何を しましょうか。"],
       ["先輩", "ありがとう。じゃ、次は 荷物を 数えて ください。"],
@@ -7078,8 +7093,8 @@ const questionBank = [
     canDo: "workplace",
     level: "A2",
     scenario: "Pegawai baru tidak sengaja menjatuhkan sebuah kardus dan segera melapor kepada seniornya.",
-    pattern: "落としてしまいました",
-    meaning: "situasi di tempat kerja",
+    pattern: "Vて + しまいました",
+    meaning: "melaporkan kesalahan yang tidak disengaja",
     dialogue: [
       ["新人", "すみません。箱を 一つ [blank]。"],
       ["先輩", "けがは ありませんか。だいじょうぶですよ。"],
@@ -7100,8 +7115,8 @@ const questionBank = [
     canDo: "workplace",
     level: "A2",
     scenario: "Kereta berhenti karena kecelakaan, jadi pegawai menelepon kantor dari stasiun.",
-    pattern: "遅れそうです",
-    meaning: "situasi di tempat kerja",
+    pattern: "Vます形 + そうです",
+    meaning: "memberi tahu bahwa kemungkinan akan terlambat",
     dialogue: [
       ["社員", "事故で 電車が 止まって います。10分ぐらい [blank]。"],
       ["上司", "わかりました。気を つけて 来て ください。"],
@@ -7122,8 +7137,8 @@ const questionBank = [
     canDo: "workplace",
     level: "A2",
     scenario: "Sejak siang badan pegawai panas, lalu ia meminta izin pulang lebih awal kepada atasannya.",
-    pattern: "してもいいですか",
-    meaning: "situasi di tempat kerja",
+    pattern: "Vて + もいいですか",
+    meaning: "meminta izin kepada atasan",
     dialogue: [
       ["社員", "すみません、熱が あるので、今日は 早退 [blank]。"],
       ["上司", "いいですよ。お大事に。"],
@@ -7144,8 +7159,8 @@ const questionBank = [
     canDo: "workplace",
     level: "A2",
     scenario: "Pegawai harus ke rumah sakit besok, jadi ia meminta cuti kepada atasannya.",
-    pattern: "取りたいんですが",
-    meaning: "situasi di tempat kerja",
+    pattern: "Vたい + んですが",
+    meaning: "menyampaikan keinginan dengan sopan",
     dialogue: [
       ["社員", "明日、病院へ 行くので、休みを [blank]。"],
       ["上司", "わかりました。書類を 出して ください。"],
@@ -7166,8 +7181,8 @@ const questionBank = [
     canDo: "workplace",
     level: "A2",
     scenario: "Wajah pegawai terlihat pucat sejak pagi, lalu seniornya menanyakan keadaannya.",
-    pattern: "頭が 痛いんです",
-    meaning: "situasi di tempat kerja",
+    pattern: "〜んです",
+    meaning: "menjelaskan keadaan badan",
     dialogue: [
       ["先輩", "顔色が 悪いですよ。だいじょうぶですか。"],
       ["新人", "実は、朝から [blank]。"],
@@ -7188,8 +7203,8 @@ const questionBank = [
     canDo: "workplace",
     level: "A2",
     scenario: "Pegawai ada urusan pada hari Sabtu depan, jadi ia meminta rekan kerjanya menukar sif.",
-    pattern: "代わって もらえませんか",
-    meaning: "situasi di tempat kerja",
+    pattern: "Vて + もらえませんか",
+    meaning: "meminta tolong rekan kerja dengan sopan",
     dialogue: [
       ["社員", "すみません、来週の 土曜日、シフトを [blank]。"],
       ["同僚", "土曜日ですか。いいですよ。"],
@@ -7211,7 +7226,7 @@ const questionBank = [
     level: "A1",
     scenario: "Atasan menanyakan apakah pegawai bisa lembur hari ini, dan pegawai itu tidak ada acara lain.",
     pattern: "大丈夫です",
-    meaning: "situasi di tempat kerja",
+    meaning: "menyanggupi permintaan atasan",
     dialogue: [
       ["上司", "今日、少し 残業できますか。"],
       ["社員", "はい、[blank]。何時までですか。"],
@@ -7233,7 +7248,7 @@ const questionBank = [
     level: "A2",
     scenario: "Pegawai sudah punya janji dengan dokter hari ini, jadi ia menolak permintaan lembur dengan sopan.",
     pattern: "申し訳ありませんが",
-    meaning: "situasi di tempat kerja",
+    meaning: "menolak permintaan dengan sopan",
     dialogue: [
       ["上司", "今日、残業を お願いできますか。"],
       ["社員", "[blank]、今日は 病院の 予約が あって……。"],
@@ -7254,8 +7269,8 @@ const questionBank = [
     canDo: "workplace",
     level: "A1",
     scenario: "Pada hari pertama kerja, pegawai baru menanyakan jam istirahat kepada seniornya.",
-    pattern: "から",
-    meaning: "situasi di tempat kerja",
+    pattern: "何時から ですか",
+    meaning: "menanyakan jam mulai",
     dialogue: [
       ["新人", "休憩は 何時 [blank] ですか。"],
       ["先輩", "12時からです。1時間 休めますよ。"],
@@ -7276,8 +7291,8 @@ const questionBank = [
     canDo: "workplace",
     level: "A2",
     scenario: "Di pabrik, seorang senior menghentikan pegawai baru yang hendak masuk ke area mesin.",
-    pattern: "危ないですから",
-    meaning: "situasi di tempat kerja",
+    pattern: "〜ですから",
+    meaning: "memberi alasan saat memperingatkan",
     dialogue: [
       ["先輩", "そこは [blank]、入らないで ください。"],
       ["新人", "はい、すみません。"],
@@ -7299,7 +7314,7 @@ const questionBank = [
     level: "A1",
     scenario: "Pegawai baru tidak menemukan gunting dan bertanya kepada rekan kerjanya.",
     pattern: "どこに ありますか",
-    meaning: "situasi di tempat kerja",
+    meaning: "menanyakan letak barang",
     dialogue: [
       ["新人", "すみません、はさみは [blank]。"],
       ["同僚", "そこの 引き出しの 中に ありますよ。"],
@@ -7320,8 +7335,8 @@ const questionBank = [
     canDo: "workplace",
     level: "A2",
     scenario: "Pegawai baru belum pernah memakai mesin itu, lalu meminta diajari cara memakainya.",
-    pattern: "使い方",
-    meaning: "situasi di tempat kerja",
+    pattern: "Vます形 + 方",
+    meaning: "cara memakai sesuatu",
     dialogue: [
       ["新人", "この 機械の [blank] を 教えて いただけませんか。"],
       ["先輩", "いいですよ。まず、ここを 押します。"],
@@ -7342,8 +7357,8 @@ const questionBank = [
     canDo: "workplace",
     level: "A1",
     scenario: "Setelah menerima perintah, pegawai baru memastikan kepada siapa hasil kerjanya dilaporkan.",
-    pattern: "だれに",
-    meaning: "situasi di tempat kerja",
+    pattern: "だれに（相手 + に）",
+    meaning: "menanyakan kepada siapa harus melapor",
     dialogue: [
       ["新人", "終わったら、[blank] 報告すれば いいですか。"],
       ["先輩", "私に 言って ください。"],
@@ -7365,7 +7380,7 @@ const questionBank = [
     level: "A2",
     scenario: "Besok ada pekerjaan di pabrik, jadi senior mengingatkan pegawai baru membawa sepatu keselamatan.",
     pattern: "持ってきます",
-    meaning: "situasi di tempat kerja",
+    meaning: "membawa barang ke tempat kerja",
     dialogue: [
       ["先輩", "明日は 安全ぐつを 忘れないで くださいね。"],
       ["新人", "はい、明日 [blank]。"],
@@ -7386,8 +7401,8 @@ const questionBank = [
     canDo: "workplace",
     level: "A2",
     scenario: "Pada hari pertama, senior memberi tahu aturan menekan kartu absen sebelum pulang.",
-    pattern: "忘れないように します",
-    meaning: "situasi di tempat kerja",
+    pattern: "Vない + ように します",
+    meaning: "berusaha agar tidak lupa",
     dialogue: [
       ["先輩", "帰る ときは、タイムカードを 押して くださいね。"],
       ["新人", "はい。押すのを [blank]。"],
@@ -7408,8 +7423,8 @@ const questionBank = [
     canDo: "workplace",
     level: "A1",
     scenario: "Rapat dimulai pukul tiga, dan atasan mengingatkan agar semua datang tepat waktu.",
-    pattern: "遅れないで ください",
-    meaning: "situasi di tempat kerja",
+    pattern: "Vないで ください",
+    meaning: "meminta agar tidak melakukan sesuatu",
     dialogue: [
       ["上司", "会議は 3時から 2階の 会議室です。"],
       ["社員", "はい。"],
@@ -7433,7 +7448,7 @@ const questionBank = [
     level: "A2",
     scenario: "Pegawai ingin bertanya, tetapi seniornya sedang mengerjakan sesuatu di mejanya.",
     pattern: "今、よろしいでしょうか",
-    meaning: "situasi di tempat kerja",
+    meaning: "bertanya apakah boleh mengganggu sebentar",
     dialogue: [
       ["新人", "先輩、[blank]。少し 聞きたい ことが あるんですが。"],
       ["先輩", "はい、どうぞ。"],
@@ -7455,7 +7470,7 @@ const questionBank = [
     level: "A2",
     scenario: "Pegawai baru menerima pekerjaan baru dan memastikan batas waktunya.",
     pattern: "いつまでに",
-    meaning: "situasi di tempat kerja",
+    meaning: "menanyakan batas waktu",
     dialogue: [
       ["新人", "この 仕事は [blank] 終わらせれば いいですか。"],
       ["先輩", "金曜日の 3時までに お願いします。"],
@@ -7476,8 +7491,8 @@ const questionBank = [
     canDo: "workplace",
     level: "A2",
     scenario: "Di pintu masuk pabrik ada aturan tentang perlengkapan yang wajib dipakai.",
-    pattern: "かぶらなければ なりません",
-    meaning: "situasi di tempat kerja",
+    pattern: "Vなければ なりません",
+    meaning: "aturan yang wajib diikuti",
     dialogue: [
       ["新人", "工場に 入る ときの ルールを 教えて ください。"],
       ["先輩", "必ず ぼうしを [blank]。"],
@@ -7499,7 +7514,7 @@ const questionBank = [
     level: "A1",
     scenario: "Senior menjelaskan urutan pekerjaan pembersihan kepada pegawai baru.",
     pattern: "それから",
-    meaning: "situasi di tempat kerja",
+    meaning: "menyebut kegiatan berikutnya (setelah itu)",
     dialogue: [
       ["先輩", "先に つくえを ふいて、[blank] ゆかを 掃除して ください。"],
       ["新人", "はい、わかりました。"],
@@ -7521,10 +7536,10 @@ const questionBank = [
     level: "A1",
     scenario: "Sebelum mulai bekerja, pegawai baru memastikan jumlah kardus yang harus dihitung.",
     pattern: "いくつ",
-    meaning: "situasi di tempat kerja",
+    meaning: "menanyakan jumlah benda",
     dialogue: [
       ["新人", "箱は 全部で [blank] ありますか。"],
-      ["先輩", "20です。数えて みて ください。"],
+      ["先輩", "20個です。数えて みて ください。"],
     ],
     choices: ["いくつ", "いくら", "何回"],
     answer: 0,
@@ -9971,6 +9986,10 @@ function normalizeProgress(progress = {}) {
     streak: progress.streak || 0,
     attempts: progress.attempts || {},
     mistakes: progress.mistakes || {},
+    // 復習リスト：間違えると入り、あとで正解すると消える（古い記録は mistakes から作る）
+    review:
+      progress.review ||
+      Object.fromEntries(Object.entries(progress.mistakes || {}).filter(([, count]) => count > 0)),
   };
 }
 
@@ -10000,7 +10019,61 @@ function isTestMode(view = state.view) {
 }
 
 function shouldRevealAnswer() {
-  return state.selected !== null || state.testFinished;
+  // 試験中は終わるまで正解を見せない
+  if (isTestMode()) return state.testFinished;
+  return state.selected !== null;
+}
+
+function testInProgress() {
+  return isTestMode() && !state.testFinished && Object.keys(state.testAnswers).length > 0;
+}
+
+function confirmLeaveTest() {
+  if (!testInProgress()) return true;
+  return window.confirm(
+    "試験の途中です。やめると、今の答えは消えます。よろしいですか。\n" +
+      "Tes sedang berlangsung. Jika keluar, jawaban Anda akan hilang. Lanjutkan?",
+  );
+}
+
+// 試験の答えを、終わったときにまとめて記録する
+function recordTestResults() {
+  currentQuestions().forEach((question) => {
+    const choice = state.testAnswers[question.id];
+    if (choice === undefined) return;
+    recordAnswer(question, choice);
+  });
+  saveProgress();
+}
+
+function recordAnswer(question, choiceIndex) {
+  const progress = state.progress;
+  progress.answered += 1;
+  progress.attempts[question.id] = (progress.attempts[question.id] || 0) + 1;
+  if (choiceIndex === question.answer) {
+    progress.correct += 1;
+    progress.streak += 1;
+    delete progress.review[question.id];
+  } else {
+    progress.streak = 0;
+    progress.mistakes[question.id] = (progress.mistakes[question.id] || 0) + 1;
+    progress.review[question.id] = (progress.review[question.id] || 0) + 1;
+  }
+}
+
+function finishTest() {
+  if (state.testFinished) return;
+  state.testFinished = true;
+  recordTestResults();
+}
+
+function scrollQuestionIntoView() {
+  const panel = els.questionPanel;
+  if (!panel || !panel.offsetParent) return;
+  const top = panel.getBoundingClientRect().top;
+  if (top < 0 || top > window.innerHeight * 0.6) {
+    panel.scrollIntoView({ behavior: "smooth", block: "start" });
+  }
 }
 
 function choiceIndices(question) {
@@ -10177,7 +10250,7 @@ function formatTime(ms) {
 
 function finishTestIfExpired() {
   const left = remainingMs();
-  if (isTestMode() && left === 0 && !state.testFinished) state.testFinished = true;
+  if (isTestMode() && left === 0 && !state.testFinished) finishTest();
 }
 
 function renderCategoryOptions() {
@@ -10217,8 +10290,8 @@ function renderCanDoOptions() {
 }
 
 function renderStats() {
-  const { answered, correct, streak, mistakes } = state.progress;
-  const reviewCount = Object.values(mistakes).filter((count) => count > 0).length;
+  const { answered, correct, streak, review } = state.progress;
+  const reviewCount = Object.values(review).filter((count) => count > 0).length;
   const accuracy = answered ? Math.round((correct / answered) * 100) : 0;
 
   els.metricAnswered.textContent = answered;
@@ -10250,8 +10323,9 @@ function renderTestProgress(questions) {
     );
   }
   els.testAnsweredCount.textContent = `${answered} / ${questions.length}`;
-  els.testCorrectCount.textContent = `${correct}`;
-  els.testAccuracy.textContent = `${accuracy}%`;
+  // 正解数と正答率は、試験が終わるまで見せない
+  els.testCorrectCount.textContent = state.testFinished ? `${correct}` : "—";
+  els.testAccuracy.textContent = state.testFinished ? `${accuracy}%` : "—";
   els.testAnswerProgressFill.style.width = `${progress}%`;
 }
 
@@ -10349,8 +10423,8 @@ function renderPractice() {
     .map((originalChoiceIndex, displayIndex) => {
       const choice = question.choices[originalChoiceIndex];
       const isSelected = state.selected === originalChoiceIndex;
-      const isCorrect = answered && revealAnswer && originalChoiceIndex === question.answer;
-      const isWrong = answered && revealAnswer && isSelected && originalChoiceIndex !== question.answer;
+      const isCorrect = revealAnswer && originalChoiceIndex === question.answer;
+      const isWrong = revealAnswer && isSelected && originalChoiceIndex !== question.answer;
       const statusText = isCorrect ? "Benar" : isWrong ? "Salah" : "";
       const className = [
         "choice-button",
@@ -10580,6 +10654,28 @@ function renderFeedback(question) {
       ${sectionRows}
       <span>※ 本番は等化した尺度得点で判定されるため、これはあくまで目安です。 / Ini hanya perkiraan; skor asli JFT dihitung dengan penyetaraan.</span>
       <span>正解は緑色で表示されます。 / Jawaban benar ditandai hijau.</span>
+      <button class="primary-button retest-button" type="button" data-retest>
+        ↻ もう一度 / Tes baru
+      </button>
+      <span class="test-question-review">
+        <strong>No. ${question.id}: ${
+          state.testAnswers[question.id] === undefined
+            ? "未回答 / Tidak dijawab"
+            : state.testAnswers[question.id] === question.answer
+              ? "正解 / Benar"
+              : "不正解 / Salah"
+        } — Jawaban benar: ${escapeHtml(question.choices[question.answer])}</strong>
+        ${renderBilingualExplanation(question)}
+      </span>
+    `;
+    return;
+  }
+
+  if (isTestMode() && state.selected !== null) {
+    els.feedbackBox.hidden = false;
+    els.feedbackBox.className = "feedback";
+    els.feedbackBox.innerHTML = `
+      <span>答えを記録しました。終わるまでは答えを変えられます。<br />Jawaban disimpan. Anda masih bisa menggantinya sebelum tes selesai.</span>
     `;
     return;
   }
@@ -10611,7 +10707,7 @@ function renderQuestionActions(total) {
 
   if (isTestMode()) {
     const nextLabel =
-      isLast && state.selected !== null && !state.testFinished
+      isLast && !state.testFinished
         ? 'Selesai <span aria-hidden="true">✓</span>'
         : 'Berikutnya <span aria-hidden="true">›</span>';
     nextButtons.forEach((button) => {
@@ -10626,22 +10722,21 @@ function renderQuestionActions(total) {
 }
 
 function chooseAnswer(choiceIndex) {
-  if (state.selected !== null) return;
-
   const question = currentQuestions()[state.index];
-  state.selected = choiceIndex;
-  if (isTestMode()) state.testAnswers[question.id] = choiceIndex;
-  state.progress.answered += 1;
-  state.progress.attempts[question.id] = (state.progress.attempts[question.id] || 0) + 1;
+  if (!question) return;
 
-  if (choiceIndex === question.answer) {
-    state.progress.correct += 1;
-    state.progress.streak += 1;
-  } else {
-    state.progress.streak = 0;
-    state.progress.mistakes[question.id] = (state.progress.mistakes[question.id] || 0) + 1;
+  // 試験中：終わるまでは何度でも答えを変えられる。記録は終わったときにまとめてする
+  if (isTestMode()) {
+    if (state.testFinished) return;
+    state.selected = choiceIndex;
+    state.testAnswers[question.id] = choiceIndex;
+    renderAll();
+    return;
   }
 
+  if (state.selected !== null) return;
+  state.selected = choiceIndex;
+  recordAnswer(question, choiceIndex);
   saveProgress();
   renderAll();
 }
@@ -10650,9 +10745,19 @@ function moveQuestion(delta) {
   const questions = currentQuestions();
   if (!questions.length) return;
 
-  if (isTestMode() && delta > 0 && state.index === questions.length - 1 && state.selected !== null) {
-    state.testFinished = true;
+  if (isTestMode() && delta > 0 && state.index === questions.length - 1 && !state.testFinished) {
+    const unanswered = questions.filter((question) => state.testAnswers[question.id] === undefined).length;
+    const flagged = questions.filter((question) => state.testFlags[question.id]).length;
+    if (unanswered || flagged) {
+      const ok = window.confirm(
+        `まだ答えていない問題が ${unanswered} 問、見直しの印が ${flagged} 問あります。終わりますか。\n` +
+          `Masih ada ${unanswered} soal belum dijawab dan ${flagged} soal ditandai. Selesaikan tes?`,
+      );
+      if (!ok) return;
+    }
+    finishTest();
     renderAll();
+    scrollQuestionIntoView();
     return;
   }
 
@@ -10676,6 +10781,7 @@ function moveQuestion(delta) {
     syncSelectedFromTest();
     refreshCurrentPracticeChoiceOrder();
     renderAll();
+    scrollQuestionIntoView();
     return;
   }
 
@@ -10684,10 +10790,12 @@ function moveQuestion(delta) {
   syncSelectedFromTest();
   refreshCurrentPracticeChoiceOrder();
   renderAll();
+  scrollQuestionIntoView();
 }
 
 function shuffleQuestion() {
   if (isTestMode()) {
+    if (!confirmLeaveTest()) return;
     startTest(state.view);
     renderAll();
     return;
@@ -10702,8 +10810,16 @@ function shuffleQuestion() {
 }
 
 function setView(view) {
+  // 試験の途中で別のモードへ移る（同じ試験を押し直す）ときは確認する
+  if (!confirmLeaveTest()) return false;
+  const wasTest = isTestMode();
   if (isTestMode(view)) startTest(view);
   state.view = view;
+  if (wasTest && !isTestMode(view)) {
+    // 試験の問題番号や答えを、練習モードに持ち込まない
+    state.index = 0;
+    state.selected = null;
+  }
   state.selected = view === "practice" ? state.selected : null;
   if (view === "practice" && state.selected === null) refreshCurrentPracticeChoiceOrder();
   els.modeTabs.forEach((tab) => {
@@ -10728,6 +10844,7 @@ function setView(view) {
               ? "Bank Soal"
               : "Review";
   renderAll();
+  return true;
 }
 
 function renderCanDoView() {
@@ -10807,7 +10924,7 @@ function renderAnalysisSummary() {
     .sort(sortWeakGroups);
   const weakest = weakAreas[0];
   const untouched = questionBank.filter((question) => (state.progress.attempts[question.id] || 0) === 0).length;
-  const reviewCount = Object.values(state.progress.mistakes).filter((count) => count > 0).length;
+  const reviewCount = Object.values(state.progress.review).filter((count) => count > 0).length;
 
   els.analysisSummary.innerHTML = [
     {
@@ -11029,8 +11146,8 @@ function renderBank() {
 
 function renderReview() {
   const reviewQuestions = questionBank
-    .filter((question) => (state.progress.mistakes[question.id] || 0) > 0)
-    .sort((a, b) => (state.progress.mistakes[b.id] || 0) - (state.progress.mistakes[a.id] || 0));
+    .filter((question) => (state.progress.review[question.id] || 0) > 0)
+    .sort((a, b) => (state.progress.review[b.id] || 0) - (state.progress.review[a.id] || 0));
 
   if (!reviewQuestions.length) {
     els.reviewSummary.innerHTML = `
@@ -11043,7 +11160,7 @@ function renderReview() {
 
   els.reviewSummary.innerHTML = `
     <h3>${reviewQuestions.length} soal perlu diulang</h3>
-    <p>Prioritas tertinggi ditampilkan berdasarkan jumlah kesalahan.</p>
+    <p>Prioritas tertinggi ditampilkan berdasarkan jumlah kesalahan. Soal yang dijawab benar di latihan akan hilang dari daftar ini. / 練習で正解すると、このリストから消えます。</p>
   `;
   els.reviewList.innerHTML = reviewQuestions.map(renderListItem).join("");
   attachListButtons(els.reviewList);
@@ -11096,6 +11213,7 @@ function resetProgress() {
     streak: 0,
     attempts: {},
     mistakes: {},
+    review: {},
   };
   state.selected = null;
   saveProgress();
@@ -11182,8 +11300,30 @@ function bindSwipeNavigation() {
   );
 }
 
+// 試験を続けるときは、絞り込みを元の値に戻す
+const filterValues = new Map();
+function rememberFilters() {
+  [els.sectionFilter, els.categoryFilter, els.canDoFilter].filter(Boolean).forEach((select) => {
+    filterValues.set(select, select.value);
+  });
+}
+function revertFilter(select) {
+  if (filterValues.has(select)) select.value = filterValues.get(select);
+}
+
 function bindEvents() {
+  [els.sectionFilter, els.categoryFilter, els.canDoFilter].filter(Boolean).forEach((select) => {
+    select.addEventListener("focus", rememberFilters);
+    select.addEventListener("pointerdown", rememberFilters);
+  });
+  els.feedbackBox.addEventListener("click", (event) => {
+    if (!event.target.closest("[data-retest]")) return;
+    startTest(state.view);
+    renderAll();
+    scrollQuestionIntoView();
+  });
   els.sectionFilter.addEventListener("change", () => {
+    if (!confirmLeaveTest()) return revertFilter(els.sectionFilter);
     renderCategoryOptions();
     state.index = 0;
     state.selected = null;
@@ -11193,6 +11333,7 @@ function bindEvents() {
   });
 
   els.categoryFilter.addEventListener("change", () => {
+    if (!confirmLeaveTest()) return revertFilter(els.categoryFilter);
     state.index = 0;
     state.selected = null;
     if (isTestMode()) startTest(state.view);
@@ -11201,6 +11342,7 @@ function bindEvents() {
   });
 
   els.canDoFilter?.addEventListener("change", () => {
+    if (!confirmLeaveTest()) return revertFilter(els.canDoFilter);
     renderCategoryOptions();
     state.index = 0;
     state.selected = null;
@@ -11210,7 +11352,14 @@ function bindEvents() {
   });
 
   els.modeTabs.forEach((tab) => {
-    tab.addEventListener("click", () => setView(tab.dataset.view));
+    tab.addEventListener("click", () => {
+      if (!setView(tab.dataset.view)) return;
+      // スマホでは左のメニューが上にあるので、問題の所まで動かす
+      const workspace = document.querySelector(".workspace");
+      if (workspace && workspace.getBoundingClientRect().top > window.innerHeight * 0.6) {
+        workspace.scrollIntoView({ behavior: "smooth", block: "start" });
+      }
+    });
   });
 
   [els.prevBtn, els.topPrevBtn].filter(Boolean).forEach((button) => {
@@ -11242,6 +11391,39 @@ function bindEvents() {
     renderBank();
   });
   bindSwipeNavigation();
+  bindKeyboardNavigation();
+}
+
+// キーボードの → ← で次・前の問題へ移る。数字キー 1〜3 で答えを選ぶ
+function bindKeyboardNavigation() {
+  document.addEventListener("keydown", (event) => {
+    const isArrow = event.key === "ArrowRight" || event.key === "ArrowLeft";
+    const isNumber = /^[1-9]$/.test(event.key);
+    if (!isArrow && !isNumber) return;
+    if (event.altKey || event.ctrlKey || event.metaKey || event.shiftKey || event.isComposing) return;
+    // 入力欄や選択欄を操作しているときは、その操作を優先する
+    const target = event.target;
+    if (target instanceof Element && target.closest("input, textarea, select, [contenteditable='true']")) return;
+    // パスワード画面や、問題が出ていない画面（Bank Soal など）では動かさない
+    const shell = document.querySelector("#appShell");
+    if (shell && shell.hidden) return;
+    if (!els.views.practice.classList.contains("is-visible")) return;
+
+    if (isNumber) {
+      // 画面に出ている番号（1, 2, 3）の選択肢を選ぶ
+      const button = els.choicesBox.querySelectorAll("[data-choice]")[Number(event.key) - 1];
+      if (!button) return;
+      event.preventDefault();
+      chooseAnswer(Number(button.dataset.choice));
+      return;
+    }
+
+    const delta = event.key === "ArrowRight" ? 1 : -1;
+    // 試験中は、ボタンと同じく最初の問題より前へは戻らない
+    if (isTestMode() && delta < 0 && state.index === 0) return;
+    event.preventDefault();
+    moveQuestion(delta);
+  });
 }
 
 const GATE_PASSWORD = "RensyuuJFT2026";
@@ -11350,8 +11532,17 @@ try {
   refreshCurrentPracticeChoiceOrder();
   renderAll();
 
+  // 1秒ごとに残り時間の文字だけを書き換える（画面全体を描き直すと、拡大した画像が戻ってしまう）
   setInterval(() => {
-    if (state.view === "mock" && state.testQuestionIds.length && !state.testFinished) renderAll();
+    if (state.view !== "mock" || !state.testQuestionIds.length || state.testFinished) return;
+    if (remainingMs() === 0) {
+      finishTest();
+      renderAll();
+      return;
+    }
+    const time = formatTime(remainingMs());
+    els.toolbarMeta.textContent = els.toolbarMeta.textContent.replace(/\| [0-9]+:[0-9]{2}$/, `| ${time}`);
+    if (state.selected === null && els.meaningLabel.textContent === "Sisa waktu") els.meaningText.textContent = time;
   }, 1000);
 } catch (err) {
   showFatalError((err && err.message ? err.message : String(err)));
